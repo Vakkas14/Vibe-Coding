@@ -25,6 +25,30 @@ We followed the **Vibe Coding** workflow from the course summary:
 
 ---
 
+## Build Stages
+
+### Stage 1 – Basic Layout (`index.html` & `style.css`)
+- Clean header with title and today's date.
+- Input box + **Add** button to add a new habit.
+- List area to display habits.
+- Daily progress summary (e.g., `2 / 5 completed`).
+
+### Stage 2 – Core Functionality (`app.js`)
+- Add a new habit.
+- Mark/unmark a habit as completed for today.
+- Delete a habit.
+- Update the daily progress bar and count automatically.
+- Save and load habits using `localStorage`.
+
+### Stage 3 – Polish & Testing
+- Test adding, completing, deleting, and refreshing the page.
+- Fix any visual or functional issues.
+
+### Stage 4 – Save Progress with Git
+- Initialize Git in `habit-tracker/` and make the first commit once everything works.
+
+---
+
 ## How to Run It
 
 1. Open [`index.html`](./index.html) in any web browser.
