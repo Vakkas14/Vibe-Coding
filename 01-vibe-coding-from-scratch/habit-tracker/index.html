@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Habit Tracker</h1>
+      <p id="today-date" class="date"></p>
+    </header>
+
+    <section class="progress-card" aria-label="Daily progress">
+      <div class="progress-info">
+        <span>Today's Progress</span>
+        <strong id="progress-text">0 / 0 completed</strong>
+      </div>
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </section>
+
+    <form id="habit-form" class="add-form">
+      <input
+        id="habit-input"
+        type="text"
+        placeholder="Add a new habit (e.g., Drink water)..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <ul id="habit-list" class="habit-list" aria-label="Habits"></ul>
+
+    <p id="empty-state" class="empty-state">
+      No habits yet. Add one above to get started!
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
