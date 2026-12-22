@@ -30,6 +30,30 @@ body {
   margin-bottom: 20px;
 }
 
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.btn-theme {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-theme:hover {
+  background: #e2e8f0;
+}
+
 .header h1 {
   font-size: 1.75rem;
   font-weight: 700;
@@ -179,4 +203,82 @@ body {
 
 .empty-state.hidden {
   display: none;
+}
+
+/* Dark Theme */
+body.dark {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+body.dark .app {
+  background: #1e293b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.dark .header h1 {
+  color: #f8fafc;
+}
+
+body.dark .date {
+  color: #94a3b8;
+}
+
+body.dark .btn-theme {
+  background: #334155;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+body.dark .btn-theme:hover {
+  background: #475569;
+}
+
+body.dark .progress-card {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark .progress-info {
+  color: #cbd5e1;
+}
+
+body.dark .progress-bar-track {
+  background: #334155;
+}
+
+body.dark .add-form input {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+body.dark .add-form input::placeholder {
+  color: #64748b;
+}
+
+body.dark .habit-item {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+body.dark .habit-item.completed {
+  background: #052e16;
+  border-color: #166534;
+}
+
+body.dark .habit-name {
+  color: #f1f5f9;
+}
+
+body.dark .habit-item.completed .habit-name {
+  color: #94a3b8;
+}
+
+body.dark .btn-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+body.dark .empty-state {
+  color: #64748b;
 }

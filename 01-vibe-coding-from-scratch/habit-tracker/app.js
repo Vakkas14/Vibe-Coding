@@ -1,4 +1,7 @@
 const STORAGE_KEY = "vibe_coding_habits_v1";
+const THEME_STORAGE_KEY = "vibe_coding_theme_v1";
+
+const themeToggleBtn = document.getElementById("theme-toggle");
 
 const todayDateEl = document.getElementById("today-date");
 const progressTextEl = document.getElementById("progress-text");
@@ -120,6 +123,21 @@ habitForm.addEventListener("submit", (event) => {
   habitInput.value = "";
   habitInput.focus();
 });
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  applyTheme(nextTheme);
+});
+
+const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
+applyTheme(savedTheme);
 
 todayDateEl.textContent = formatTodayDate();
 render();
