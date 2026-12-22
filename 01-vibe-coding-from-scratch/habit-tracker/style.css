@@ -205,6 +205,30 @@ body {
   display: none;
 }
 
+.actions {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-export {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-export:hover {
+  background: #e2e8f0;
+}
+
 /* Dark Theme */
 body.dark {
   background: #0f172a;
@@ -281,4 +305,18 @@ body.dark .btn-delete:hover {
 
 body.dark .empty-state {
   color: #64748b;
+}
+
+body.dark .actions {
+  border-top-color: #334155;
+}
+
+body.dark .btn-export {
+  background: #334155;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+body.dark .btn-export:hover {
+  background: #475569;
 }

@@ -2,6 +2,7 @@ const STORAGE_KEY = "vibe_coding_habits_v1";
 const THEME_STORAGE_KEY = "vibe_coding_theme_v1";
 
 const themeToggleBtn = document.getElementById("theme-toggle");
+const exportBtn = document.getElementById("export-btn");
 
 const todayDateEl = document.getElementById("today-date");
 const progressTextEl = document.getElementById("progress-text");
@@ -134,6 +135,20 @@ themeToggleBtn.addEventListener("click", () => {
   const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
   localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
   applyTheme(nextTheme);
+});
+
+exportBtn.addEventListener("click", () => {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    habits,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `habits-${getTodayKey()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
 });
 
 const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
