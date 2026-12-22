@@ -3,91 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vibe Coding Journey – Personal Landing Page</title>
+  <title>Vibe Coding Journey – Modern 3D Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient animated background -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky glass navbar -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#top" class="logo">Vibe Coding</a>
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        Vibe<span>Coding</span>
+      </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#stats">Overview</a>
         <a href="#journey">Journey</a>
         <a href="#projects">Projects</a>
-        <a href="https://github.com/Vakkas14/Vibe-Coding" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          GitHub
+        <a
+          href="https://github.com/Vakkas14/Vibe-Coding"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-cta"
+        >
+          GitHub ↗
         </a>
       </nav>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="container hero-content">
-        <p class="badge">Step 1 · Built with AI Agents</p>
-        <h1>Learning to build apps in plain English.</h1>
-        <p class="subtitle">
-          A step-by-step Vibe Coding journey—guiding AI agents, writing clear specifications,
-          shipping small projects, and managing everything with Git &amp; GitHub.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#journey" class="btn btn-secondary">See Learning Path</a>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="badge">
+            <span class="pulse-dot"></span>
+            Step 1 · Built with AI Agents
+          </div>
+          <h1>
+            Build real apps in <span class="gradient-text">plain English.</span>
+          </h1>
+          <p class="subtitle">
+            My hands-on Vibe Coding journey—guiding AI agents, writing crisp specs,
+            shipping interactive web apps, and managing every milestone with Git &amp; GitHub.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#journey" class="btn btn-glass">See 5-Step Path</a>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Scene -->
+        <div class="hero-3d reveal" id="hero-scene" aria-hidden="true">
+          <div class="scene-stage" id="scene-stage">
+            <!-- Rotating 3D wireframe cube -->
+            <div class="cube">
+              <div class="cube-face front">HTML</div>
+              <div class="cube-face back">CSS</div>
+              <div class="cube-face right">JS</div>
+              <div class="cube-face left">GIT</div>
+              <div class="cube-face top">AI</div>
+              <div class="cube-face bottom">3D</div>
+            </div>
+
+            <!-- Floating holographic glass cards around the cube -->
+            <div class="holo-card holo-1">
+              <span class="holo-label">STATUS</span>
+              <strong>● Live Build</strong>
+              <div class="mini-bar"><div class="mini-bar-fill"></div></div>
+            </div>
+
+            <div class="holo-card holo-2">
+              <span class="holo-label">WORKFLOW</span>
+              <code>git push origin main</code>
+            </div>
+
+            <div class="holo-card holo-3">
+              <span class="holo-label">PROGRESS</span>
+              <strong>Stage 01 / 05</strong>
+            </div>
+
+            <div class="orbital-ring ring-1"></div>
+            <div class="orbital-ring ring-2"></div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Animated Tech Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Vibe Coding</span><span class="sep">✦</span>
+        <span>AI Agents</span><span class="sep">✦</span>
+        <span>Antigravity</span><span class="sep">✦</span>
+        <span>SPEC.md Planning</span><span class="sep">✦</span>
+        <span>Git Branching</span><span class="sep">✦</span>
+        <span>Responsive 3D UI</span><span class="sep">✦</span>
+        <span>GitHub Workflows</span><span class="sep">✦</span>
+        <span>Vibe Coding</span><span class="sep">✦</span>
+        <span>AI Agents</span><span class="sep">✦</span>
+        <span>Antigravity</span><span class="sep">✦</span>
+        <span>SPEC.md Planning</span><span class="sep">✦</span>
+        <span>Git Branching</span><span class="sep">✦</span>
+        <span>Responsive 3D UI</span><span class="sep">✦</span>
+        <span>GitHub Workflows</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <section id="stats" class="stats-section">
+      <div class="container stats-grid">
+        <div class="stat-card tilt-card reveal">
+          <strong class="stat-num" data-target="5">5</strong>
+          <span class="stat-label">Learning Stages</span>
+        </div>
+        <div class="stat-card tilt-card reveal">
+          <strong class="stat-num" data-target="2">2</strong>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat-card tilt-card reveal">
+          <strong class="stat-num" data-target="100">100%</strong>
+          <span class="stat-label">AI-Agent Driven</span>
+        </div>
+        <div class="stat-card tilt-card reveal">
+          <strong class="stat-num">Git</strong>
+          <span class="stat-label">Version Controlled</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Sequence Section -->
     <section id="journey" class="section">
       <div class="container">
-        <h2 class="section-title">My 5-Step Learning Sequence</h2>
-        <div class="grid">
-          <article class="card">
-            <span class="step-num">01</span>
-            <h3>Vibe Coding from Scratch</h3>
-            <p>Coding agents, prompts, planning, debugging, Git, and practical workflows.</p>
+        <div class="section-header reveal">
+          <span class="section-kicker">ROADMAP</span>
+          <h2 class="section-title">My 5-Step <span class="gradient-text">Learning Sequence</span></h2>
+          <p class="section-desc">
+            A focused path from plain-English prompting to building autonomous AI agent workflows.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="glass-card tilt-card active-step reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="step-pill">01</span>
+                <span class="status-tag live">In Progress</span>
+              </div>
+              <h3>Vibe Coding from Scratch</h3>
+              <p>Coding agents, prompts, planning, debugging, Git branching, and practical workflows.</p>
+            </div>
           </article>
-          <article class="card">
-            <span class="step-num">02</span>
-            <h3>Microsoft Generative AI for Beginners</h3>
-            <p>Understand how modern AI and large language models work.</p>
+
+          <article class="glass-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="step-pill">02</span>
+                <span class="status-tag">Upcoming</span>
+              </div>
+              <h3>Microsoft Generative AI for Beginners</h3>
+              <p>Understand how modern AI models, tokens, prompts, and LLMs work under the hood.</p>
+            </div>
           </article>
-          <article class="card">
-            <span class="step-num">03</span>
-            <h3>Codecademy Intro to Vibe Coding</h3>
-            <p>Practise building a small application with AI assistance.</p>
+
+          <article class="glass-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="step-pill">03</span>
+                <span class="status-tag">Upcoming</span>
+              </div>
+              <h3>Codecademy Intro to Vibe Coding</h3>
+              <p>Practise building and iterating on a small application with AI assistance.</p>
+            </div>
           </article>
-          <article class="card">
-            <span class="step-num">04</span>
-            <h3>GitHub Copilot Vibe Coding Tutorial</h3>
-            <p>Learn professional AI-assisted development workflows.</p>
+
+          <article class="glass-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="step-pill">04</span>
+                <span class="status-tag">Upcoming</span>
+              </div>
+              <h3>GitHub Copilot Vibe Coding Tutorial</h3>
+              <p>Learn professional AI-assisted development workflows and repository collaboration.</p>
+            </div>
           </article>
-          <article class="card">
-            <span class="step-num">05</span>
-            <h3>Microsoft AI Agents for Beginners</h3>
-            <p>Explore how agents work internally and advanced concepts.</p>
+
+          <article class="glass-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="card-top">
+                <span class="step-pill">05</span>
+                <span class="status-tag">Upcoming</span>
+              </div>
+              <h3>Microsoft AI Agents for Beginners</h3>
+              <p>Explore how autonomous agents reason, plan, use tools, and collaborate internally.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section section-alt">
+    <!-- Projects Showcase -->
+    <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title">Projects Built So Far</h2>
-        <div class="grid grid-2">
-          <article class="card project-card">
-            <h3>Habit Tracker App</h3>
-            <p>
-              A local, single-user habit tracker with daily progress tracking,
-              <code>localStorage</code> persistence, Dark Mode, and JSON data export.
-            </p>
-            <a href="../habit-tracker/index.html" class="card-link">Open Habit Tracker &rarr;</a>
+        <div class="section-header reveal">
+          <span class="section-kicker">SHOWCASE</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-desc">
+            Every project starts with a <code>SPEC.md</code>, gets built iteratively, and is versioned with Git.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Habit Tracker -->
+          <article class="project-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="project-preview preview-habit">
+                <div class="mock-window-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-row done"><span>✓</span> Drink 8 glasses of water</div>
+                <div class="mock-row"><span></span> Read for 20 minutes</div>
+                <div class="mock-row"><span></span> Evening walk</div>
+                <div class="mock-progress"><div class="mock-progress-fill"></div></div>
+              </div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>localStorage</span>
+              </div>
+              <h3>Habit Tracker App</h3>
+              <p>
+                A local, single-user habit tracker featuring daily progress bars,
+                persistent storage, Dark Mode, and one-click JSON data export.
+              </p>
+              <a href="../habit-tracker/index.html" class="project-link">
+                Open Habit Tracker <span>→</span>
+              </a>
+            </div>
           </article>
-          <article class="card project-card">
-            <h3>Responsive Landing Page</h3>
-            <p>
-              This mobile-friendly page built with semantic HTML and modern CSS
-              Grid/Flexbox to showcase the Vibe Coding journey.
-            </p>
-            <a href="#top" class="card-link">You are viewing it &rarr;</a>
+
+          <!-- Landing Page -->
+          <article class="project-card tilt-card reveal">
+            <div class="card-glow"></div>
+            <div class="card-inner">
+              <div class="project-preview preview-landing">
+                <div class="mock-window-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-hero">
+                  <div class="mock-cube"></div>
+                  <div class="mock-lines">
+                    <div class="line l-lg"></div>
+                    <div class="line l-md"></div>
+                    <div class="line l-sm"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-tags">
+                <span>3D CSS</span><span>Glassmorphism</span><span>Scroll Reveal</span><span>Responsive</span>
+              </div>
+              <h3>Modern 3D Landing Page</h3>
+              <p>
+                This interactive experience—complete with a rotating 3D hero cube,
+                mouse-tracking tilt cards, ambient aurora glow, and smooth animations.
+              </p>
+              <a href="#top" class="project-link">
+                Back to Top <span>↑</span>
+              </a>
+            </div>
           </article>
         </div>
       </div>
@@ -96,11 +302,13 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>Built during <strong>01 – Vibe Coding from Scratch</strong></p>
+      <p>Built during <strong>01 – Vibe Coding from Scratch</strong> · Zero dependencies, pure web.</p>
       <a href="https://github.com/Vakkas14/Vibe-Coding" target="_blank" rel="noopener noreferrer">
-        github.com/Vakkas14/Vibe-Coding
+        github.com/Vakkas14/Vibe-Coding ↗
       </a>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
