@@ -1,3 +1,25 @@
+// Light / Dark Theme Toggle
+const THEME_KEY = "vibe_landing_theme_v1";
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyLandingTheme(theme) {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light", isLight);
+  if (themeToggle) {
+    themeToggle.textContent = isLight ? "Dark" : "Light";
+  }
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.body.classList.contains("light") ? "dark" : "light";
+    localStorage.setItem(THEME_KEY, next);
+    applyLandingTheme(next);
+  });
+}
+
+applyLandingTheme(localStorage.getItem(THEME_KEY) || "dark");
+
 // Scroll Progress Bar
 const scrollProgress = document.getElementById("scroll-progress");
 window.addEventListener("scroll", () => {
