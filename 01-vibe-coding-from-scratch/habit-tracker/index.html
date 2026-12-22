@@ -3,56 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Habit Tracker</title>
+  <title>HabitFlow – Modern Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <header class="header">
-      <div class="header-top">
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✓</div>
         <div>
-          <h1>Habit Tracker</h1>
-          <p id="today-date" class="date"></p>
+          <h1>HabitFlow</h1>
+          <p id="today-date" class="subtitle"></p>
         </div>
-        <button id="theme-toggle" type="button" class="btn-theme" aria-label="Toggle dark theme">
+      </div>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" type="button" class="btn-icon" aria-label="Toggle theme">
           Dark Mode
+        </button>
+        <button id="import-trigger" type="button" class="btn-secondary">
+          Import
+        </button>
+        <input id="import-file" type="file" accept="application/json" hidden />
+        <button id="export-btn" type="button" class="btn-secondary">
+          Export JSON
         </button>
       </div>
     </header>
 
-    <section class="progress-card" aria-label="Daily progress">
-      <div class="progress-info">
-        <span>Today's Progress</span>
-        <strong id="progress-text">0 / 0 completed</strong>
-      </div>
-      <div class="progress-bar-track">
-        <div id="progress-bar-fill" class="progress-bar-fill"></div>
-      </div>
+    <!-- Bento Dashboard Grid -->
+    <section class="bento-grid" aria-label="Habit analytics summary">
+      <!-- Daily Progress Ring Card -->
+      <article class="bento-card ring-card">
+        <div class="ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="50" />
+            <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="ring-center">
+            <strong id="ring-percent">0%</strong>
+            <span>Today</span>
+          </div>
+        </div>
+        <div class="ring-meta">
+          <span class="meta-label">Daily Goal</span>
+          <h2 id="progress-text">0 / 0 completed</h2>
+          <p id="progress-message" class="meta-hint">Add a habit to start your streak.</p>
+        </div>
+      </article>
+
+      <!-- Streak Card -->
+      <article class="bento-card stat-card">
+        <span class="stat-label">Best Streak</span>
+        <div class="stat-value">
+          <strong id="best-streak">0</strong>
+          <span class="stat-unit">days</span>
+        </div>
+        <p class="meta-hint">Longest unbroken run</p>
+      </article>
+
+      <!-- Weekly Consistency Card -->
+      <article class="bento-card stat-card">
+        <span class="stat-label">7-Day Consistency</span>
+        <div class="stat-value">
+          <strong id="weekly-rate">0%</strong>
+        </div>
+        <p class="meta-hint">Last 7 days average</p>
+      </article>
+
+      <!-- Heatmap Card -->
+      <article class="bento-card heatmap-card">
+        <div class="heatmap-header">
+          <span class="stat-label">12-Week Activity Heatmap</span>
+          <div class="heatmap-legend" aria-hidden="true">
+            <span>Less</span>
+            <i class="lvl-0"></i>
+            <i class="lvl-1"></i>
+            <i class="lvl-2"></i>
+            <i class="lvl-3"></i>
+            <i class="lvl-4"></i>
+            <span>More</span>
+          </div>
+        </div>
+        <div id="heatmap-grid" class="heatmap-grid" aria-label="12-week habit completion heatmap"></div>
+      </article>
     </section>
 
-    <form id="habit-form" class="add-form">
-      <input
-        id="habit-input"
-        type="text"
-        placeholder="Add a new habit (e.g., Drink water)..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="btn-add">Add</button>
-    </form>
+    <!-- Add Habit Composer -->
+    <section class="composer-card" aria-label="Add a new habit">
+      <form id="habit-form" class="add-form">
+        <input
+          id="habit-input"
+          type="text"
+          placeholder="Add a new habit (e.g., Read 20 minutes)..."
+          autocomplete="off"
+          required
+        />
+        <select id="habit-time" aria-label="Time of day">
+          <option value="anytime">Anytime</option>
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+        </select>
+        <select id="habit-category" aria-label="Category">
+          <option value="health">Health</option>
+          <option value="mind">Mind</option>
+          <option value="fitness">Fitness</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+        </select>
+        <button type="submit" class="btn-primary">+ Add Habit</button>
+      </form>
+    </section>
 
-    <ul id="habit-list" class="habit-list" aria-label="Habits"></ul>
-
-    <p id="empty-state" class="empty-state">
-      No habits yet. Add one above to get started!
-    </p>
-
-    <div class="actions">
-      <button id="export-btn" type="button" class="btn-export">
-        Export Habits (JSON)
-      </button>
+    <!-- Filters -->
+    <div class="filter-bar" role="tablist" aria-label="Filter habits by time of day">
+      <button type="button" class="filter-chip active" data-filter="all">All</button>
+      <button type="button" class="filter-chip" data-filter="morning">Morning</button>
+      <button type="button" class="filter-chip" data-filter="afternoon">Afternoon</button>
+      <button type="button" class="filter-chip" data-filter="evening">Evening</button>
+      <button type="button" class="filter-chip" data-filter="anytime">Anytime</button>
     </div>
-  </main>
+
+    <!-- Habit List -->
+    <section aria-label="Today's habits">
+      <ul id="habit-list" class="habit-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <p class="empty-title">No habits match this view</p>
+        <p class="empty-sub">Add a habit above or switch your time-of-day filter.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
