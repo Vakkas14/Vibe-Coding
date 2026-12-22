@@ -1,10 +1,12 @@
-# Habit Tracker App
+# HabitFlow – Modern Habit Tracker App
 
-A simple, single-user Habit Tracker web app built locally as part of **Step 1: Vibe Coding from Scratch**.
+A modern, single-user Habit Tracker web app built locally as part of **Step 1: Vibe Coding from Scratch**.
 
 ## Screenshot
 
-![Habit Tracker App Screenshot](./screenshot.png)
+![HabitFlow App Screenshot](./screenshot.png)
+
+> **Demo Recording:** [`demo.mp4`](./demo.mp4) — shows the live Bento dashboard, progress ring, heatmap, and check-ins.
 
 ---
 
@@ -12,16 +14,17 @@ A simple, single-user Habit Tracker web app built locally as part of **Step 1: V
 
 We followed the **Vibe Coding** workflow from the course summary:
 
-1. **Idea** – Chose a small, single-user local app that solves an everyday problem (tracking daily habits).
-2. **Project Setup** – Created a dedicated `habit-tracker/` folder for the project.
+1. **Idea** – Chose a small, single-user local app that solves an everyday problem (tracking daily habits and long-term consistency).
+2. **Project Setup** – Created a dedicated `habit-tracker/` folder under `01-vibe-coding-from-scratch/`.
 3. **Specification (`SPEC.md`)** – Wrote down the goal and core features (add, complete, track daily progress, delete).
-4. **Planning** – Prepared a simple build plan using plain **HTML, CSS, and JavaScript** with `localStorage` for saving habits locally (zero extra setup required).
-5. **Building**
-   - [`index.html`](./index.html) – App structure (date header, progress card, add-habit form, habit list, empty state).
-   - [`style.css`](./style.css) – Clean card layout, contrasting **Add** button, completed habit styling, and smooth progress bar.
-   - [`app.js`](./app.js) – Interactive logic for adding, toggling, deleting habits, calculating daily progress, and persisting data with `localStorage`.
-6. **Testing** – Opened `index.html` in a browser to test adding, checking off, deleting, and refreshing the page.
-7. **Git & Version Control** – Initialized Git, committed the working version, organized it under `01-vibe-coding-from-scratch/`, and pushed it to GitHub.
+4. **Planning** – Prepared a simple build plan using plain **HTML, CSS, and JavaScript** with `localStorage` for zero-setup persistence.
+5. **Building & Modernizing**
+   - [`index.html`](./index.html) – Bento-grid dashboard, SVG progress ring, heatmap container, smart composer, and filter chips.
+   - [`style.css`](./style.css) – Refined Light & Dark themes, snap-fill squircle checkboxes, smooth transitions, and responsive breakpoints.
+   - [`app.js`](./app.js) – Multi-day history tracking, streak calculation, 7-day consistency, 12-week heatmap, confetti burst at 100%, toast notifications, and JSON Import/Export with auto-migration.
+   - [`sample-habits.json`](./sample-habits.json) – Medium realistic test dataset (8 habits across 40–75 days).
+6. **Testing** – Verified in Chrome with realistic sample habits, checked Light/Dark mode, heatmap tooltips, streaks, and progress ring updates.
+7. **Git & Version Control** – Built core version on `main`, practiced feature branches (`dark-theme`, `data-export`), merged cleanly, modernized to **HabitFlow**, and pushed to GitHub.
 
 ---
 
@@ -31,28 +34,39 @@ We followed the **Vibe Coding** workflow from the course summary:
 - Clean header with title and today's date.
 - Input box + **Add** button to add a new habit.
 - List area to display habits.
-- Daily progress summary (e.g., `2 / 5 completed`).
+- Daily progress summary.
 
 ### Stage 2 – Core Functionality (`app.js`)
-- Add a new habit.
-- Mark/unmark a habit as completed for today.
-- Delete a habit.
+- Add, complete/uncomplete, and delete habits.
 - Update the daily progress bar and count automatically.
 - Save and load habits using `localStorage`.
 
-### Stage 3 – Polish & Testing
-- Test adding, completing, deleting, and refreshing the page.
-- Fix any visual or functional issues.
+### Stage 3 – Polish, Branches & Testing
+- Added **Dark Mode** on branch `dark-theme` and merged into `main`.
+- Added **JSON Data Export** on branch `data-export` and merged into `main`.
+- Tested in Chrome and captured screenshots.
 
 ### Stage 4 – Save Progress with Git
-- Initialize Git in `habit-tracker/` and make the first commit once everything works.
+- Committed every working stage cleanly and pushed to GitHub.
+
+### Stage 5 – HabitFlow Modernization
+- Upgraded to a **Bento-Grid Dashboard** with SVG circular progress ring.
+- Added **12-week GitHub-style activity heatmap**, **streaks**, and **7-day consistency**.
+- Added **Time-of-Day filters**, **Category tags**, **JSON Import**, **confetti burst**, **toast notifications**, and `sample-habits.json`.
+
+---
+
+## Documentation
+- [MODERNIZATION_REPORT.md](./MODERNIZATION_REPORT.md) – Research from modern habit trackers (Habitify, HabitKit, Streaks) and UI/animation upgrades.
+- [FUNCTIONALITY_COMPARISON.md](./FUNCTIONALITY_COMPARISON.md) – Side-by-side comparison of **Previous vs. Updated Functionalities** and data schema changes.
+- [Vibe_Coding_Project_Architecture.docx](../docs/Vibe_Coding_Project_Architecture.docx) – Master planning, architecture, and data schema document.
 
 ---
 
 ## How to Run It
 
 1. Open [`index.html`](./index.html) in any web browser.
-2. Type a habit in the input box and click **Add**.
-3. Check the box next to a habit to mark it completed for today.
-4. Click **Delete** to remove a habit.
-5. Refresh the page anytime — your habits are saved automatically in your browser's `localStorage`.
+2. *(Optional)* Click **Import** and choose [`sample-habits.json`](./sample-habits.json) to load medium test data instantly.
+3. Add habits with optional **Time of Day** and **Category**, or filter using the pill tabs.
+4. Click the squircle checkbox to mark a habit completed and watch the **progress ring, streaks, and heatmap** update live.
+5. Use **Dark Mode / Light Mode**, **Export JSON**, and **Import** anytime.
